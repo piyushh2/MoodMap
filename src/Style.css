@@ -1,0 +1,551 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+/* -------------------------------------------------------------------------- */
+/* 🎨 GLOBAL VARIABLES & RESET */
+/* -------------------------------------------------------------------------- */
+:root {
+  --primary: #4f46e5;
+  /* Indigo 600 */
+  --primary-hover: #4338ca;
+  /* Indigo 700 */
+  --secondary: #3b82f6;
+  /* Blue 500 */
+  --bg-app: #f1f5f9;
+  /* Slate 100 */
+  --bg-sidebar: #ffffff;
+  --text-main: #0f172a;
+  /* Slate 900 */
+  --text-muted: #64748b;
+  /* Slate 500 */
+  --border-light: #e2e8f0;
+  /* Slate 200 */
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  --radius: 12px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--bg-app);
+  color: var(--text-main);
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+  /* Prevent body scroll, handle inside containers */
+}
+
+/* Custom Scrollbar for professional look */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* -------------------------------------------------------------------------- */
+/* 📐 LAYOUT STRUCTURE */
+/* -------------------------------------------------------------------------- */
+.app-layout {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+}
+
+/* Sidebar Area */
+.sidebar {
+  width: 400px;
+  /* Slightly wider for better readability */
+  background: var(--bg-sidebar);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 4px 0 24px rgba(0, 0, 0, 0.04);
+  z-index: 20;
+  border-right: 1px solid var(--border-light);
+  overflow-y: auto;
+  flex-shrink: 0;
+}
+
+/* Map & Results Area */
+.map-section {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  background: var(--bg-app);
+}
+
+/* Map Wrapper Transitions */
+.map-wrapper {
+  flex-shrink: 0;
+  height: 100%;
+  /* Default full height */
+  transition: height 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  /* Elegant easing */
+  position: relative;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.map-wrapper.map-shrink {
+  height: 40%;
+  /* Adjusted for better visibility */
+}
+
+/* -------------------------------------------------------------------------- */
+/* 🏷️ BRANDING & TYPOGRAPHY */
+/* -------------------------------------------------------------------------- */
+.brand-title {
+  margin: 0;
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: -1px;
+  background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  display: inline-block;
+}
+
+.brand-tagline {
+  margin: 4px 0 24px 0;
+  color: var(--text-muted);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.section-title {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--text-muted);
+  margin: 20px 0 10px 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.section-title::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--border-light);
+}
+
+/* -------------------------------------------------------------------------- */
+/* 🎛️ CONTROLS (INPUTS & BUTTONS) */
+/* -------------------------------------------------------------------------- */
+.controls {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+select,
+input[type="number"] {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius);
+  background-color: #f8fafc;
+  color: var(--text-main);
+  font-size: 14px;
+  font-weight: 500;
+  font-family: inherit;
+  transition: all 0.2s ease;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%2364748b' stroke-width='2'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 16px;
+}
+
+/* Remove arrow from inputs */
+input[type="number"] {
+  background-image: none;
+}
+
+select:hover,
+input:hover {
+  border-color: #cbd5e1;
+}
+
+select:focus,
+input:focus {
+  outline: none;
+  border-color: var(--primary);
+  background-color: #fff;
+  box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.1);
+  /* Indigo focus ring */
+}
+
+/* Checkbox Styling */
+.checkbox {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  user-select: none;
+  padding: 4px 0;
+}
+
+.checkbox input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--primary);
+  cursor: pointer;
+}
+
+.checkbox span {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-main);
+}
+
+/* Primary Button */
+.search-btn {
+  margin-top: 8px;
+  padding: 14px;
+  border: none;
+  border-radius: var(--radius);
+  background: var(--primary);
+  color: white;
+  font-weight: 600;
+  font-size: 15px;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 4px 6px rgba(79, 70, 229, 0.25);
+  position: relative;
+  overflow: hidden;
+}
+
+.search-btn:hover:not(:disabled) {
+  background: var(--primary-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 12px rgba(79, 70, 229, 0.3);
+}
+
+.search-btn:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.search-btn:disabled {
+  background: #e2e8f0;
+  color: #94a3b8;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.required-label {
+  color: #ef4444;
+  /* Error Red */
+  font-weight: 600;
+}
+
+/* -------------------------------------------------------------------------- */
+/* 📍 MAP ELEMENTS */
+/* -------------------------------------------------------------------------- */
+.map-loading {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(8px);
+  padding: 16px 24px;
+  border-radius: 50px;
+  font-weight: 600;
+  color: var(--primary);
+  box-shadow: var(--shadow-lg);
+  z-index: 100;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(79, 70, 229, 0.4);
+  }
+
+  70% {
+    box-shadow: 0 0 0 10px rgba(79, 70, 229, 0);
+  }
+
+  100% {
+    box-shadow: 0 0 0 0 rgba(79, 70, 229, 0);
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/* 📋 RESULTS GRID */
+/* -------------------------------------------------------------------------- */
+.results {
+  flex: 1;
+  padding: 24px;
+  overflow-y: auto;
+  display: grid;
+  /* Reduced min-width slightly to fit better on smaller laptops */
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 24px;
+  /* Increased gap to prevent collision when scaling */
+  background: #f1f5f9;
+
+  /* Align items to stretch ensures rows are uniform height, preventing messy collisions */
+  align-items: stretch;
+  align-content: flex-start;
+}
+
+/* Card Styling */
+.card {
+  background: white;
+  border-radius: 16px;
+  padding: 20px;
+  border: 1px solid transparent;
+  box-shadow: var(--shadow-sm);
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  cursor: pointer;
+  position: relative;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+
+  /* DELETE THIS LINE BELOW */
+  /* opacity: 0; */
+
+  /* Keep the animation */
+  animation: fadeInUp 0.5s ease forwards;
+}
+
+/* Stagger animations would require JS index, 
+   but basic animation works nicely too */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+  border-color: #cbd5e1;
+  z-index: 5;
+}
+
+/* Active State */
+.card-active {
+  border-color: var(--primary);
+  background-color: #fcfcff;
+
+  /* 1. Reduced scale to prevent hitting neighbors */
+  /* 2. Added Z-Index so it floats ON TOP, not INTO neighbors */
+  transform: scale(1.02);
+  z-index: 10;
+  box-shadow: 0 10px 25px -5px rgba(79, 70, 229, 0.3), var(--shadow-lg);
+}
+
+.card h3 {
+  margin: 0 0 8px 0;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-main);
+  line-height: 1.3;
+}
+
+.card p {
+  margin: 4px 0;
+  font-size: 14px;
+  color: var(--text-muted);
+  line-height: 1.5;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* -------------------------------------------------------------------------- */
+/* ℹ️ CARD DETAILS (EXPANDED) */
+/* -------------------------------------------------------------------------- */
+.place-details {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-light);
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+.photo-strip {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  margin: 12px 0;
+  padding-bottom: 8px;
+  scrollbar-width: thin;
+}
+
+.photo-strip img {
+  width: 100px;
+  height: 70px;
+  object-fit: cover;
+  border-radius: 8px;
+  flex-shrink: 0;
+  border: 1px solid var(--border-light);
+  transition: transform 0.2s;
+}
+
+.photo-strip img:hover {
+  transform: scale(1.05);
+}
+
+.reviews {
+  background: #f8fafc;
+  border-radius: 12px;
+  padding: 12px;
+  margin-top: 12px;
+  border: 1px solid var(--border-light);
+}
+
+.review {
+  font-size: 13px;
+  margin-bottom: 10px;
+  padding-bottom: 10px;
+  border-bottom: 1px dashed var(--border-light);
+}
+
+.review:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+.card-actions {
+  margin-top: 12px;
+}
+
+.card-actions a {
+  display: inline-block;
+  padding: 8px 16px;
+  background-color: #eff6ff;
+  color: var(--primary);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: 8px;
+  transition: background 0.2s;
+}
+
+.card-actions a:hover {
+  background-color: #e0e7ff;
+}
+
+/* Links inside details */
+.card a[href^="http"] {
+  color: var(--primary);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.card a[href^="http"]:hover {
+  text-decoration: underline;
+}
+
+/* Empty State */
+.empty-state {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 60px 20px;
+  background: white;
+  border-radius: 16px;
+  border: 2px dashed var(--border-light);
+  color: var(--text-muted);
+}
+
+.empty-state strong {
+  display: block;
+  font-size: 20px;
+  color: var(--text-main);
+  margin-bottom: 8px;
+}
+
+/* -------------------------------------------------------------------------- */
+/* 📱 RESPONSIVE ADJUSTMENTS */
+/* -------------------------------------------------------------------------- */
+@media (max-width: 1024px) {
+  .sidebar {
+    width: 320px;
+  }
+}
+
+@media (max-width: 768px) {
+  .app-layout {
+    flex-direction: column;
+    overflow-y: auto;
+    /* Allow full page scroll on mobile */
+  }
+
+  .sidebar {
+    width: 100%;
+    height: auto;
+    max-height: 40vh;
+    border-right: none;
+    border-bottom: 1px solid var(--border-light);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+  }
+
+  .map-section {
+    height: 100vh;
+  }
+
+  .map-wrapper {
+    height: 50vh;
+  }
+
+  .map-wrapper.map-shrink {
+    height: 35vh;
+  }
+
+  .results {
+    grid-template-columns: 1fr;
+    /* Stack cards on mobile */
+  }
+}

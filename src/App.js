@@ -2,6 +2,7 @@ import { useState, useRef, useEffect } from "react";
 import { GoogleMap, LoadScript, Marker } from "@react-google-maps/api";
 
 import "./App.css";
+import "./Style.css";
 
 function getDistance(lat1, lon1, lat2, lon2) {
   const R = 6371;
@@ -94,14 +95,9 @@ function App() {
   const [hoveredPlaceId, setHoveredPlaceId] = useState(null);
   const [placeDetails, setPlaceDetails] = useState({});
   const [detailsLoadingId, setDetailsLoadingId] = useState(null);
-
-
-
-
+  const [mapCenter, setMapCenter] = useState(randomCenter);
 
   const isFormValid = userLocation && type && radiusKm && budget && rating && sortBy;
-
-  const [mapCenter, setMapCenter] = useState(randomCenter);
 
   const getUserLocation = () => {
     setError("");
@@ -146,7 +142,6 @@ function App() {
             : type,
       openNow: openNow,
     };
-
 
     service.nearbySearch(request, (results, status) => {
       if (status === "ZERO_RESULTS") {
@@ -466,7 +461,8 @@ function App() {
                 }`}
               onClick={() => {
                 setSelectedPlaceId(place.id);
-                setPlaceDetails((prev) => ({ [place.id]: prev[place.id] }));
+                // setPlaceDetails((prev) => ({ [place.id]: prev[place.id] }));
+                setPlaceDetails((prev) => ({ ...prev, [place.id]: prev[place.id] }));
                 fetchPlaceDetails(place.id);
                 setMapCenter({
                   lat: place.geometry.location.lat(),
